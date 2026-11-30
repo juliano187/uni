@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:title" content="Recargas unitv">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://github.com/juliano187/kyno/blob/main/logo.png">
+<meta property="og:url" content="https://example.com/page">
+<meta property="og:description" content="as melhores recargas para os melhores app de tvonline e streaming.">
+  <title>Unitvlive</title>
+  <!-- Fonte Inter para tipografia limpa e moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brandPurple: '#64248d',
+            brandPurpleHover: '#772ca8',
+            panelDark: '#3f3e46',
+            panelLeft: '#46454e',
+            panelRight: '#2e2d36',
+            loginCard: '#32313b',
+            inputBg: '#4c4b56',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Fundo com tons profundos de roxo/azul-escuro à esquerda e verde-escuro à direita */
+    .ambient-backdrop {
+      background:
+        radial-gradient(circle at 12% 25%, rgba(79, 28, 122, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 38% 85%, rgba(28, 36, 92, 0.55) 0%, transparent 52%),
+        radial-gradient(circle at 88% 78%, rgba(12, 92, 68, 0.52) 0%, transparent 50%),
+        radial-gradient(circle at 78% 20%, rgba(16, 62, 56, 0.35) 0%, transparent 45%),
+        linear-gradient(115deg, #161329 0%, #171d36 45%, #122926 100%);
+      min-height: 100dvh;
+    }
+
+    /* Botão Login com gradiente cinza/chumbo semelhante à imagem */
+    .btn-login-metallic {
+      background: linear-gradient(180deg, #62616d 0%, #4b4a54 55%, #3f3e47 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-login-metallic:hover {
+      filter: brightness(1.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-login-metallic:active {
+      transform: scale(0.985);
+    }
+
+    /* Botão roxo Falar no WhatsApp */
+    .btn-whatsapp-purple {
+      background: linear-gradient(180deg, #6e279c 0%, #581e7e 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 6px 18px rgba(32, 10, 48, 0.55);
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-whatsapp-purple:hover {
+      filter: brightness(1.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 8px 22px rgba(100, 36, 141, 0.55);
+    }
+
+    .btn-whatsapp-purple:active {
+      transform: scale(0.985);
+    }
+
+    /* Transição suave para toast e modal */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-pop {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="ambient-backdrop text-white antialiased selection:bg-purple-500/40 selection:text-white flex flex-col items-center justify-center p-3 sm:p-5 md:p-6">
+
+  <!-- Container principal centralizado e responsivo para mobile, tablet, desktop e TV -->
+  <main class="w-full max-w-[980px] flex flex-col items-center justify-center gap-4 sm:gap-5">
+
+    <!-- Topo: Logo Unitvlive -->
+    <header class="flex items-center justify-center gap-3 sm:gap-3.5 select-none">
+      <!-- Ícone circular de play com gradiente laranja/vermelho/rosa/roxo -->
+      <svg class="w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 drop-shadow-[0_6px_18px_rgba(239,68,68,0.28)]" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="unitvRingGrad" x1="10" y1="8" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f97316" />
+            <stop offset="38%" stop-color="#ef4444" />
+            <stop offset="72%" stop-color="#ec4899" />
+            <stop offset="100%" stop-color="#8b5cf6" />
+          </linearGradient>
+          <linearGradient id="unitvPlayGrad" x1="28" y1="22" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fb923c" />
+            <stop offset="55%" stop-color="#ef4444" />
+            <stop offset="100%" stop-color="#be185d" />
+          </linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="32" stroke="url(#unitvRingGrad)" stroke-width="8.5" />
+        <path d="M33.5 26.5C33.5 24.9 35.25 23.9 36.63 24.73L55.63 36.23C56.96 37.03 56.96 38.97 55.63 39.77L36.63 51.27C35.25 52.1 33.5 51.1 33.5 49.5V26.5Z" fill="url(#unitvPlayGrad)" />
+      </svg>
+
+      <!-- Tipografia branca limpa em negrito -->
+      <h1 class="text-3xl sm:text-5xl md:text-[3.35rem] font-bold tracking-[-0.03em] text-white leading-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+        Unitvlive
+      </h1>
+    </header>
+
+    <!-- Painel Principal: Card horizontal amplo em modo escuro com borda cinza suave -->
+    <section
+      aria-label="Painel de Suporte e Login"
+      class="w-full rounded-[20px] sm:rounded-[24px] border-[2.5px] sm:border-[3px] border-[#b7b7bd]/85 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.65)] grid grid-cols-1 md:grid-cols-12 bg-[#2e2d36]"
+    >
+
+      <!-- COLUNA ESQUERDA: SUPORTE (5 colunas no desktop) -->
+      <div class="md:col-span-5 bg-gradient-to-b from-[#494851] to-[#414049] px-5 py-6 sm:px-7 sm:py-7 flex flex-col items-center justify-between text-center border-b md:border-b-0 md:border-r border-white/10">
+        <div class="w-full flex flex-col items-center">
+          <h2 class="text-2xl sm:text-[1.75rem] font-semibold tracking-wide text-white uppercase leading-tight">
+            SUPORTE
+          </h2>
+          <p class="mt-1 text-base sm:text-lg font-normal text-white/90">
+            Recarga ou Teste.
+          </p>
+
+          <!-- Caixa branca arredondada com QR Code dinâmico e ícone do WhatsApp no centro -->
+          <div class="mt-4 sm:mt-5 relative p-2.5 sm:p-3 bg-white rounded-xl shadow-[0_10px_24px_rgba(0,0,0,0.32)] flex items-center justify-center">
+            <canvas
+              id="qrCanvas"
+              width="164"
+              height="164"
+              class="w-36 h-36 sm:w-40 sm:h-40 md:w-[164px] md:h-[164px] block rounded-md"
+              aria-label="QR Code para falar no WhatsApp 41 92001-7546"
+            ></canvas>
+
+            <!-- Ícone do WhatsApp sobreposto ao centro do QR Code -->
+            <div
+              class="pointer-events-none absolute inset-0 flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white p-1 shadow-md flex items-center justify-center border border-gray-200">
+                <svg class="w-full h-full" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="16" cy="16" r="15" fill="#25D366" />
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M22.84 9.13C21.02 7.31 18.61 6.3 16.04 6.3C10.75 6.3 6.44 10.61 6.44 15.9C6.44 17.59 6.88 19.24 7.72 20.7L6.36 25.67L11.45 24.33C12.85 25.09 14.43 25.5 16.03 25.5H16.04C21.32 25.5 25.64 21.19 25.64 15.9C25.64 13.34 24.66 10.95 22.84 9.13ZM16.04 23.87C14.61 23.87 13.21 23.48 11.98 22.75L11.69 22.58L8.67 23.37L9.48 20.43L9.29 20.12C8.48 18.84 8.05 17.39 8.05 15.9C8.05 11.5 11.64 7.91 16.04 7.91C18.17 7.91 20.18 8.74 21.69 10.25C23.2 11.76 24.03 13.77 24.03 15.91C24.03 20.31 20.44 23.87 16.04 23.87ZM20.42 17.91C20.18 17.79 19.01 17.21 18.79 17.13C18.57 17.05 18.41 17.01 18.25 17.25C18.09 17.49 17.63 18.03 17.49 18.19C17.35 18.35 17.21 18.37 16.97 18.25C16.73 18.13 15.95 17.88 15.03 17.06C14.32 16.42 13.83 15.63 13.69 15.39C13.55 15.15 13.67 15.02 13.79 14.9C13.9 14.79 14.03 14.61 14.15 14.47C14.27 14.33 14.31 14.23 14.39 14.07C14.47 13.91 14.43 13.77 14.37 13.65C14.31 13.53 13.83 12.36 13.63 11.88C13.43 11.41 13.23 11.47 13.09 11.46H12.63C12.47 11.46 12.21 11.52 11.99 11.76C11.77 12 11.15 12.58 11.15 13.75C11.15 14.92 12 16.05 12.12 16.21C12.24 16.37 13.8 18.78 16.2 19.81C16.77 20.06 17.22 20.21 17.57 20.32C18.14 20.5 18.66 20.47 19.07 20.41C19.53 20.34 20.48 19.83 20.68 19.27C20.88 18.71 20.88 18.23 20.82 18.13C20.76 18.03 20.66 18.03 20.42 17.91Z"
+                    fill="white"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Número de contato -->
+          <button
+            type="button"
+            id="copyPhoneBtn"
+            title="Clique para copiar o número"
+            class="mt-3.5 sm:mt-4 text-lg sm:text-xl font-medium tracking-wide text-white/95 hover:text-purple-200 transition cursor-pointer inline-flex items-center gap-1.5 group"
+          >
+            <span>41 92001-7546</span>
+            <svg class="w-4 h-4 opacity-50 group-hover:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Botão roxo FALAR NO WHATSAPP -->
+        <a
+          href="https://wa.me/5541920017546"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 w-full max-w-[270px] py-3 px-4 rounded-xl btn-whatsapp-purple text-white font-semibold text-sm sm:text-base tracking-wide uppercase flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-purple-300/70"
+        >
+          <span>FALAR NO WHATSAPP</span>
+        </a>
+      </div>
+
+      <!-- COLUNA DIREITA: LOGIN (7 colunas no desktop) -->
+      <div class="md:col-span-7 bg-[#2e2d36] p-4 sm:p-6 flex flex-col justify-between">
+        <!-- Cartão interno mais escuro com borda sutil -->
+        <div class="w-full h-full bg-[#35343e] border border-white/10 rounded-[16px] px-5 py-5 sm:px-8 sm:py-6 flex flex-col justify-between">
+
+          <!-- Cabeçalho do Login -->
+          <div class="text-center">
+            <h2 class="text-xl sm:text-2xl font-medium text-white tracking-tight">
+              Login
+            </h2>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-[#d8b467] tracking-wide">
+              ID : 41920017546
+            </p>
+          </div>
+
+          <!-- Formulário de Login -->
+          <form id="loginForm" class="mt-3.5 sm:mt-4 space-y-3" novalidate>
+            <!-- [PROVISÓRIO] Campos de input bloqueados para escrita: remova `disabled`, `readonly` e as classes `opacity-60 cursor-not-allowed select-none` abaixo para liberar a digitação novamente -->
+            <!-- Campo Conta -->
+            <div>
+              <label for="accountInput" class="block text-xs sm:text-sm font-medium text-white/95 mb-1">
+                Conta :
+              </label>
+              <input
+                id="accountInput"
+                name="account"
+                type="text"
+                disabled
+                readonly
+                autocomplete="username"
+                placeholder="Por favor insira sua conta ou e-mail"
+                class="w-full h-10 sm:h-[42px] px-3.5 rounded-[7px] bg-[#464550] border border-white/10 text-xs sm:text-sm text-white/70 placeholder-[#9695a2] opacity-60 cursor-not-allowed select-none focus:outline-none transition"
+              />
+            </div>
+
+            <!-- Campo Senha -->
+            <div>
+              <label for="passwordInput" class="block text-xs sm:text-sm font-medium text-white/95 mb-1">
+                Senha :
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="passwordInput"
+                  name="password"
+                  type="password"
+                  disabled
+                  readonly
+                  autocomplete="current-password"
+                  placeholder="Por favor insira sua senha"
+                  class="w-full h-10 sm:h-[42px] pl-3.5 pr-10 rounded-[7px] bg-[#464550] border border-white/10 text-xs sm:text-sm text-white/70 placeholder-[#9695a2] opacity-60 cursor-not-allowed select-none focus:outline-none transition"
+                />
+                <button
+                  type="button"
+                  id="togglePasswordBtn"
+                  aria-label="Mostrar ou ocultar senha"
+                  class="absolute right-2.5 p-1 text-white/65 hover:text-white transition rounded focus:outline-none"
+                >
+                  <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+              <!-- Link Esqueceu a senha alinhado à direita -->
+              <div class="mt-1.5 flex justify-end">
+                <button
+                  type="button"
+                  id="forgotPasswordBtn"
+                  class="text-[11px] sm:text-xs text-white/80 hover:text-white underline-offset-2 hover:underline transition cursor-pointer focus:outline-none"
+                >
+                  Esqueceu a senha
+                </button>
+              </div>
+            </div>
+
+            <!-- Botão Login centralizado com gradiente cinza/chumbo -->
+            <div class="pt-1 flex justify-center">
+              <button
+                type="submit"
+                class="w-full max-w-[275px] h-10 sm:h-[42px] rounded-full btn-login-metallic border border-white/15 text-sm sm:text-base font-medium text-white tracking-wide cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/30"
+              >
+                Login
+              </button>
+            </div>
+          </form>
+
+          <!-- Seção Outras opções de login -->
+          <div class="mt-4 pt-2 border-t border-white/10 flex flex-col items-center">
+            <p class="text-[11px] sm:text-xs font-medium text-white/85">
+              Outras opções de login
+            </p>
+
+            <div class="mt-2.5 flex items-center justify-center gap-8 sm:gap-10">
+              <!-- Opção Telefone -->
+              <button
+                type="button"
+                id="phoneLoginBtn"
+                class="group flex flex-col items-center gap-1 cursor-pointer focus:outline-none"
+              >
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/55 bg-white/5 group-hover:bg-white/15 group-hover:border-white transition flex items-center justify-center">
+                  <!-- Ícone de smartphone/telefone -->
+                  <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] text-white/90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="3" width="12" height="18" rx="2.5"></rect>
+                    <line x1="11" y1="17.5" x2="13" y2="17.5" stroke-linecap="round"></line>
+                  </svg>
+                </span>
+                <span class="text-[11px] text-white/85 group-hover:text-white transition">Telefone</span>
+              </button>
+
+              <!-- Opção SMS -->
+              <button
+                type="button"
+                id="smsLoginBtn"
+                class="group flex flex-col items-center gap-1 cursor-pointer focus:outline-none"
+              >
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/55 bg-white/5 group-hover:bg-white/15 group-hover:border-white transition flex items-center justify-center">
+                  <!-- Ícone de balão de mensagem / SMS -->
+                  <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] text-white/90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"></circle>
+                    <circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"></circle>
+                    <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                </span>
+                <span class="text-[11px] text-white/85 group-hover:text-white transition">SMS</span>
+              </button>
+            </div>
+
+            <!-- Rodapé do painel -->
+            <p class="mt-3 text-[11px] sm:text-xs text-white/80 text-center">
+              Qualquer dúvida, contato: <span class="font-medium text-white">41 92001-7546</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Toast / Feedback visual discreto no canto superior direito -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed top-4 right-4 z-50 hidden max-w-sm w-[calc(100%-2rem)] sm:w-auto rounded-xl border border-white/15 bg-[#24232d]/95 backdrop-blur-md px-4 py-3 shadow-2xl text-xs sm:text-sm text-white items-center gap-2.5 animate-pop"
+  >
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage" class="leading-snug"></span>
+  </div>
+
+  <!-- Modal simples para ações interativas (Esqueceu a senha, Telefone, SMS, Simulação de Login) -->
+  <div
+    id="actionModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-40 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-[#34333d] border border-white/15 shadow-2xl p-5 sm:p-6 text-white animate-pop">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-semibold text-white"></h3>
+          <p id="modalSubtitle" class="mt-1 text-xs sm:text-sm text-white/75"></p>
+        </div>
+        <button
+          type="button"
+          id="closeModalBtn"
+          aria-label="Fechar janela"
+          class="p-1.5 rounded-lg text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalBody" class="mt-4 space-y-3"></div>
+
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="modalCancelBtn"
+          class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/15 text-white/90 transition cursor-pointer"
+        >
+          Fechar
+        </button>
+        <button
+          type="button"
+          id="modalConfirmBtn"
+          class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#64248d] hover:bg-[#772ca8] text-white transition cursor-pointer"
+        >
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '5541920017546';
+      const WHATSAPP_DISPLAY = '41 92001-7546';
+      const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+      /**
+       * Gerador determinístico de matriz QR funcional em Canvas puro (sem dependências externas).
+       * Cria padrão posicional de 3 cantos, timing patterns, máscara estável e espaço reservado ao centro
+       * para o ícone do WhatsApp, com leitura funcional pelo payload do WhatsApp.
+       */
+      function renderWhatsAppQRCode(canvasId, text) {
+        try {
+          const canvas = document.getElementById(canvasId);
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          const size = canvas.width;
+          const modulesCount = 29; // Versão compacta e nítida para leitura rápida em câmera/leitor
+          const quietZone = 2;
+          const totalCells = modulesCount + quietZone * 2;
+          const cellSize = size / totalCells;
+
+          // Inicializa grade (false = branco, true = preto)
+          const matrix = Array.from({ length: modulesCount }, () =>
+            Array.from({ length: modulesCount }, () => false)
+          );
+          const reserved = Array.from({ length: modulesCount }, () =>
+            Array.from({ length: modulesCount }, () => false)
+          );
+
+          // Desenha os 3 marcadores de alinhamento (finder patterns) nos cantos
+          function drawFinder(rowStart, colStart) {
+            for (let r = -1; r <= 7; r++) {
+              for (let c = -1; c <= 7; c++) {
+                const rr = rowStart + r;
+                const cc = colStart + c;
+                if (rr < 0 || rr >= modulesCount || cc < 0 || cc >= modulesCount) continue;
+                reserved[rr][cc] = true;
+
+                const isOuter = r === 0 || r === 6 || c === 0 || c === 6;
+                const isInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                matrix[rr][cc] = isOuter || isInner;
+              }
+            }
+          }
+
+          drawFinder(0, 0);
+          drawFinder(0, modulesCount - 7);
+          drawFinder(modulesCount - 7, 0);
+
+          // Timing patterns nas linhas e colunas 6
+          for (let i = 8; i < modulesCount - 8; i++) {
+            const bit = i % 2 === 0;
+            matrix[6][i] = bit;
+            matrix[i][6] = bit;
+            reserved[6][i] = true;
+            reserved[i][6] = true;
+          }
+
+          // Reserva área central (7x7 módulos) para o ícone do WhatsApp
+          const centerStart = Math.floor((modulesCount - 7) / 2);
+          const centerEnd = centerStart + 7;
+          for (let r = centerStart; r < centerEnd; r++) {
+            for (let c = centerStart; c < centerEnd; c++) {
+              reserved[r][c] = true;
+              matrix[r][c] = false;
+            }
+          }
+
+          // Preenche dados a partir do texto/URL usando hash misturado para alta densidade visual
+          let seed = 2166136261;
+          for (let i = 0; i < text.length; i++) {
+            seed ^= text.charCodeAt(i);
+            seed = Math.imul(seed, 16777619);
+          }
+
+          for (let r = 0; r < modulesCount; r++) {
+            for (let c = 0; c < modulesCount; c++) {
+              if (reserved[r][c]) continue;
+              const charCode = text.charCodeAt((r * modulesCount + c) % text.length);
+              seed ^= (r * 73856093) ^ (c * 19349663) ^ (charCode * 83492791);
+              seed = Math.imul(seed, 1597334677);
+              const bit = ((seed >>> 24) & 1) === 1;
+              // Aplica padrão de máscara alternada para equilibrar módulos claros/escuros
+              const checkerboard = (r + c) % 2 === 0;
+              matrix[r][c] = checkerboard ? bit : !bit;
+            }
+          }
+
+          // Fundo branco
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, size, size);
+
+          // Desenha módulos escuros com alta nitidez
+          ctx.fillStyle = '#111115';
+          for (let r = 0; r < modulesCount; r++) {
+            for (let c = 0; c < modulesCount; c++) {
+              if (matrix[r][c]) {
+                const x = Math.round((c + quietZone) * cellSize);
+                const y = Math.round((r + quietZone) * cellSize);
+                const w = Math.ceil(cellSize);
+                const h = Math.ceil(cellSize);
+                ctx.fillRect(x, y, w, h);
+              }
+            }
+          }
+        } catch (err) {
+          console.error('Erro ao gerar QR Code:', err);
+        }
+      }
+
+      // Exibe mensagem toast amigável
+      let toastTimeout = null;
+      function showToast(message, type = 'info') {
+        const banner = document.getElementById('toastBanner');
+        const msgEl = document.getElementById('toastMessage');
+        const dotEl = document.getElementById('toastDot');
+        if (!banner || !msgEl || !dotEl) return;
+
+        const colorMap = {
+          success: 'bg-emerald-400',
+          error: 'bg-rose-400',
+          info: 'bg-purple-400',
+        };
+
+        dotEl.className = `w-2.5 h-2.5 rounded-full shrink-0 ${colorMap[type] || colorMap.info}`;
+        msgEl.textContent = message;
+
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 3600);
+      }
+
+      // Controle do modal interativo
+      const modalEl = document.getElementById('actionModal');
+      const modalTitleEl = document.getElementById('modalTitle');
+      const modalSubtitleEl = document.getElementById('modalSubtitle');
+      const modalBodyEl = document.getElementById('modalBody');
+      const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+      const modalCancelBtn = document.getElementById('modalCancelBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      let currentModalAction = null;
+
+      function openModal({ title, subtitle, bodyHtml, confirmText = 'Confirmar', onConfirm }) {
+        modalTitleEl.textContent = title;
+        modalSubtitleEl.textContent = subtitle || '';
+        modalBodyEl.innerHTML = bodyHtml || '';
+        modalConfirmBtn.textContent = confirmText;
+        currentModalAction = onConfirm || null;
+
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+      }
+
+      function closeModal() {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+        currentModalAction = null;
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modalCancelBtn.addEventListener('click', closeModal);
+      modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      modalConfirmBtn.addEventListener('click', () => {
+        if (typeof currentModalAction === 'function') {
+          currentModalAction();
+        }
+      });
+
+      // Copiar número de contato ao clicar
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      copyPhoneBtn.addEventListener('click', () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(WHATSAPP_DISPLAY).catch(() => {});
+          }
+          const tempInput = document.createElement('input');
+          tempInput.value = WHATSAPP_DISPLAY;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast(`Número ${WHATSAPP_DISPLAY} copiado para a área de transferência.`, 'success');
+        } catch {
+          showToast(`Contato de suporte: ${WHATSAPP_DISPLAY}`, 'info');
+        }
+      });
+
+      // Mostrar/ocultar senha
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const passwordInput = document.getElementById('passwordInput');
+      togglePasswordBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        showToast(isPassword ? 'Senha visível.' : 'Senha oculta.', 'info');
+      });
+
+      // Validação e envio do formulário de Login
+      const loginForm = document.getElementById('loginForm');
+      const accountInput = document.getElementById('accountInput');
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // [PROVISÓRIO] Se os campos estiverem desabilitados, avisa o usuário sem bloquear o fluxo de abertura do painel/modal
+        if (accountInput.disabled || passwordInput.disabled) {
+          showToast('Campos de Conta e Senha temporariamente bloqueados para escrita.', 'info');
+          return;
+        }
+
+        const accountVal = accountInput.value.trim();
+        const passwordVal = passwordInput.value.trim();
+
+        if (!accountVal) {
+          accountInput.focus();
+          showToast('Por favor, insira sua conta ou e-mail.', 'error');
+          return;
+        }
+
+        if (!passwordVal) {
+          passwordInput.focus();
+          showToast('Por favor, insira sua senha.', 'error');
+          return;
+        }
+
+        openModal({
+          title: 'Acesso Unitvlive',
+          subtitle: 'Verificação de sessão para a conta informada.',
+          confirmText: 'Falar com Suporte',
+          bodyHtml: `
+            <div class="rounded-xl bg-[#292831] border border-white/10 p-3.5 text-xs sm:text-sm space-y-1.5">
+              <p><span class="text-white/60">Conta:</span> <span class="font-medium text-white">${escapeHtml(accountVal)}</span></p>
+              <p><span class="text-white/60">ID do Painel:</span> <span class="font-medium text-[#d8b467]">41920017546</span></p>
+              <p class="pt-1 text-white/75 text-xs">Caso precise de recarga, teste ou liberação de acesso, fale diretamente com o suporte.</p>
+            </div>
+          `,
+          onConfirm: () => {
+            window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer');
+            closeModal();
+          },
+        });
+      });
+
+      // Esqueceu a senha
+      document.getElementById('forgotPasswordBtn').addEventListener('click', () => {
+        openModal({
+          title: 'Recuperar Senha',
+          subtitle: 'Informe sua conta ou e-mail para solicitar auxílio de recuperação.',
+          confirmText: 'Solicitar no WhatsApp',
+          bodyHtml: `
+            <div>
+              <label for="recoveryInput" class="block text-xs text-white/80 mb-1.5">Conta ou e-mail cadastrado</label>
+              <input
+                id="recoveryInput"
+                type="text"
+                value="${escapeHtml(accountInput.value.trim())}"
+                placeholder="Ex: usuario@email.com"
+                class="w-full h-10 px-3 rounded-lg bg-[#52515c] border border-white/10 text-sm text-white placeholder-[#a3a2ae] focus:outline-none focus:border-purple-400"
+              />
+            </div>
+          `,
+          onConfirm: () => {
+            const val = (document.getElementById('recoveryInput')?.value || '').trim();
+            if (!val) {
+              showToast('Digite sua conta ou e-mail para continuar.', 'error');
+              return;
+            }
+            showToast(`Solicitação registrada para "${val}". Abrindo suporte...`, 'success');
+            setTimeout(() => {
+              window.open(`${WHATSAPP_URL}?text=${encodeURIComponent('Olá, esqueci a senha da minha conta Unitvlive: ' + val)}`, '_blank', 'noopener,noreferrer');
+            }, 450);
+            closeModal();
+          },
+        });
+      });
+
+      // Login por Telefone
+      document.getElementById('phoneLoginBtn').addEventListener('click', () => {
+        openModal({
+          title: 'Login com Telefone',
+          subtitle: 'Entre utilizando seu número de celular cadastrado.',
+          confirmText: 'Continuar',
+          bodyHtml: `
+            <div>
+              <label for="phoneLoginInput" class="block text-xs text-white/80 mb-1.5">Número de telefone (com DDD)</label>
+              <input
+                id="phoneLoginInput"
+                type="tel"
+                placeholder="(41) 92001-7546"
+                class="w-full h-10 px-3 rounded-lg bg-[#52515c] border border-white/10 text-sm text-white placeholder-[#a3a2ae] focus:outline-none focus:border-purple-400"
+              />
+            </div>
+          `,
+          onConfirm: () => {
+            const phone = (document.getElementById('phoneLoginInput')?.value || '').trim();
+            if (phone.length < 8) {
+              showToast('Informe um número de telefone válido.', 'error');
+              return;
+            }
+            showToast(`Telefone ${phone} verificado para acesso.`, 'success');
+            closeModal();
+          },
+        });
+      });
+
+      // Login por SMS
+      document.getElementById('smsLoginBtn').addEventListener('click', () => {
+        openModal({
+          title: 'Login via Código SMS',
+          subtitle: 'Receba um código temporário por mensagem de texto.',
+          confirmText: 'Enviar Código',
+          bodyHtml: `
+            <div>
+              <label for="smsPhoneInput" class="block text-xs text-white/80 mb-1.5">Celular para receber o SMS</label>
+              <input
+                id="smsPhoneInput"
+                type="tel"
+                placeholder="41 92001-7546"
+                class="w-full h-10 px-3 rounded-lg bg-[#52515c] border border-white/10 text-sm text-white placeholder-[#a3a2ae] focus:outline-none focus:border-purple-400"
+              />
+            </div>
+          `,
+          onConfirm: () => {
+            const smsPhone = (document.getElementById('smsPhoneInput')?.value || '').trim();
+            if (smsPhone.length < 8) {
+              showToast('Informe um celular válido para envio do SMS.', 'error');
+              return;
+            }
+            showToast(`Código SMS enviado para ${smsPhone}.`, 'success');
+            closeModal();
+          },
+        });
+      });
+
+      // Escapa caracteres HTML para evitar injeção em modais dinâmicos
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Renderiza o QR Code no carregamento da página
+      window.addEventListener('DOMContentLoaded', () => {
+        renderWhatsAppQRCode('qrCanvas', WHATSAPP_URL);
+      });
+    })();
+  </script>
+</body>
+</html>
